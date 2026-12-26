@@ -1,0 +1,55 @@
+PYTHON SIMULATION VS HTSIM SIMULATION
+
+1. Python Implementation
+
+Topology:
+Four network topologies:
+- Two-Tier Fat-Tree
+- Three-Tier Fat-Tree
+- Dragonfly
+- Jellyfish
+
+Scale:
+1,000, 2,000, 4,000 and 8,000 GPUs.
+
+Traffic:
+- Ring All-Reduce
+- Sampled All-to-All
+
+Routing:
+- ECMP
+- Packet Spraying
+- Adaptive Routing
+
+Method:
+Simplified network-level simulation using NetworkX.
+Estimates link load and communication time from bottleneck link load.
+
+2. HTSIM Implementation
+
+Topology:
+Fat-Tree.
+
+Scale:
+16 nodes.
+
+Traffic:
+All-Reduce traffic matrix with 496 connections and 480 triggers.
+
+Routing:
+- ECMP Host
+- Adaptive Routing
+- Round-Robin
+- ECMP + Adaptive (50%)
+
+Method:
+Packet-level network simulation using HTSIM and HPCC.
+
+3. Important Difference
+
+Python estimates communication time using accumulated link loads.
+HTSIM reports the last-flow completion timestamp.
+
+These measurements are not directly equivalent.
+HTSIM is used as an additional packet-level routing experiment,
+not as a direct replacement for the Python benchmark.
