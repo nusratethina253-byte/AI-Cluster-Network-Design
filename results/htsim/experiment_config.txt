@@ -1,0 +1,24 @@
+HTSIM Experiment Configuration
+
+Simulator: HTSIM (HPCC)
+Topology: Fat-Tree
+Number of nodes: 16
+Traffic pattern: All-Reduce
+Traffic matrix: allreduce_16.cm
+Number of connections: 496
+Number of triggers: 480
+Flow size: 1 MB
+MTU: 9000 bytes
+Queue size: 15 packets
+Host NIC speed: 100 Gbps
+Hop latency: 1 microsecond
+Switch latency: 0 microseconds
+
+Routing strategies:
+1. ECMP Host
+2. Adaptive Routing
+3. Round-Robin
+4. ECMP + Adaptive (50%)
+
+Random seeds: 42, 43, 44
+Transport protocol: HPCC
